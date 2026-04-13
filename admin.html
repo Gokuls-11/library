@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <Title> Admin page </Title>
+
+</head>
+<body>
+
+<center>
+    <h1>Admin</h1>
+</center>
+<hr>
+<br><br>
+
+<button id="ic" onclick="show()">Issue count</button>
+<pr id="show"></pr>
+
+<hr>
+<button id="ser"></button>
+</body>
+<script>
+let found=0;
+let books=["Tamil","English","Maths","Science","Social","Hindi","GK","Computer"]
+
+function search(){
+        let sbook=document.getElementById("search").value;
+        books.forEach(element => {if (element == sbook){
+            found=1;
+            document.getElementById("select").innerText = "Book found";
+            document.getElementById("ser").innerText = element;
+        }
+        if(found == 0){
+
+            document.getElementById("select").innerText ="No such book found in library";
+        }
+            
+        });
+}
+function show(){
+
+    let count=localStorage.getItem("issue");
+    document.getElementById("show").innerText="Today's issue count : " + count + "   Return count : 0";
+
+
+}
+
+
+</script>
+</html>

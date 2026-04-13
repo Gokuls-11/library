@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <Title> Admin page </Title>
+
+</head>
+<body>
+
+<center>
+    <h1>Student</h1>
+</center>
+<hr>
+<br><br>
+
+<input id="search" type="text" placeholder="Search book">
+<button onclick="search()" style="background-color: rgb(255, 162, 24);">Search</button>
+<button onclick="viewb()" style="background-color: rgb(255, 251, 17);">Borrowed books</button>
+<button onclick="viewa()" style="background-color: rgb(11, 218, 11);">Available books</button>
+<hr>
+<pr id="select"></pr>
+<br><br>
+<button id="bbut" onclick="book()" style="background-color: aqua;"></button>
+<pr id="issue"></pr>
+
+<hr>
+<H3 id="b"></H3>
+<li id="bbooks"></li>
+</body>
+<script>
+
+    let found=0;
+    let books=["Tamil","English","Maths","Science","Social","Hindi","GK","Computer","Tamil"]
+    let tobook="none";
+    function search(){
+
+            let sbook=document.getElementById("search").value;
+            books.forEach(element => {if (element == sbook){
+                found=1;
+                document.getElementById("select").innerText = "Book found";
+                document.getElementById("bbut").innerText = element;
+                tobook=element;
+            }
+            if(found == 0){
+
+                document.getElementById("select").innerText ="No such book found in library";
+            }
+                
+            });
+    }
+
+    let student=["Thirukural","silapathigaram"]
+    function book(){
+        student.concat(tobook);
+        document.getElementById("issue").innerText="Book issued : "+tobook;
+
+    }
+
+    function viewa(){
+        window.location.href ="view.html"
+    }
+
+    function viewb(){
+        document.getElementById("b").innerText="Borrowed Books";
+        student.forEach(elements => document.getElementById("bbooks").innerText = elements);
+        
+       
+            
+
+
+    }
+
+
+</script>
+</html>

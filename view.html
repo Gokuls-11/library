@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <Title> Admin page </Title>
+
+</head>
+<body>
+    <H1>Available Books</H1>
+    <hr>
+
+    <button id="b1" onclick="b1()" style="background-color: rgb(43, 255, 0);">Tamil</button>
+    <pr id="oc"></pr>
+    <hr>
+
+    <button id="b2" onclick="b2()" style="background-color: rgb(0, 255, 234);">English</button>
+    <pr id="tc"></pr>
+    
+
+    <hr>
+
+    <button id="b3" onclick="b3()" style="background-color: rgb(77, 148, 255);">Maths</button>
+    <pr id="thc"></pr>
+    <hr>
+
+    <button id="b4" onclick="b4()" style="background-color: rgb(171, 46, 255);">Science</button>
+    <pr id="fc"></pr>
+    <hr>
+
+    <button id="b5" onclick="b5()" style="background-color: rgb(255, 60, 239);">Social</button>
+    <pr id="fic"></pr>
+    <hr>
+    <center>
+    <button id="s" onclick="submit()" style="background-color: rgb(255, 60, 60);">submit</button>
+    <pr id="ss"></pr>
+    </center>
+    <hr>
+
+</body>
+<script>
+    let count=0;
+    function b1(){
+      
+        document.getElementById("oc").innerText = "Borowed"
+        count+=1;
+    }
+     function b2(){
+      
+        document.getElementById("tc").innerText = "Borowed"
+        count==1;
+    }
+     function b3(){
+      
+        document.getElementById("thc").innerText = "Borowed"
+        count+=1;
+    }
+    function b4(){
+      
+        document.getElementById("fc").innerText = "Borowed"
+        count+=1;
+    }
+     function b5(){
+      
+        document.getElementById("fic").innerText = "Borowed"
+        count+=1;
+    }
+    function submit(){
+
+         localStorage.setItem("issue",count);
+          document.getElementById("ss").innerText = "count :"+count+"  books borrowed";
+    }
+</script>
+</html>

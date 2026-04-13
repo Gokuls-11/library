@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <Title> Login page </Title>
+
+</head>
+<body>
+
+<center>
+    <h1>Login</h1>
+</center>
+<hr>
+
+<br><br><br><br>
+<center>
+<label for="user">Name:</label>
+<input id="user" type="text" placeholder="Enter name:">
+<br><br>
+<label for="pass">Pass :</label>
+<input id="pass" type="test" placeholder="Enter Password:">
+<br><br><br>
+<button onclick="admin()" style="background-color: rgb(0, 255, 0);">Admin</button>
+<button onclick="user()" style="background-color: rgb(32, 248, 255);">Student</button>
+<br>
+<br>
+<pr id="status"></pr>
+<br><br><br><br>
+</center>
+<hr>
+
+
+</body>
+<script>
+
+let attempts=0;
+let locked=0;
+
+function admin()
+    {
+        let user = document.getElementById("user").value;
+        let pass = document.getElementById("pass").value;
+        if(user == "admin" && pass == "1234" && locked ==0)
+        {
+            window.location.href ="admin.html"
+        }
+        else{
+            attempts+=1;
+            if(attempts > 3){
+                locked=1;
+                 document.getElementById("status").innerText = "3 attempts over locked";
+                 
+            }
+            else{
+            document.getElementById("status").innerText = "Invalid Credientials attempt:"+attempts;
+            }
+
+
+        }
+    }
+function user()
+    {
+        let user = document.getElementById("user").value;
+        let pass = document.getElementById("pass").value;
+        if(user == "Ram" && pass == "1234" && locked==0)
+        {
+            window.location.href ="student.html"
+        }
+        else{
+            attempts+=1;
+            if(attempts > 3){
+                locked=1;
+                 document.getElementById("status").innerText = "3 attempts over locked";
+                 
+            }
+            else{
+            document.getElementById("status").innerText = "Invalid Credientials attempt:"+attempts;
+            }
+
+
+        }
+    }
+ 
+        
+
+    
+
+
+
+
+
+
+</script>
+
+</html>
